@@ -91,9 +91,10 @@ jobs:
         echo "Running: npx playwright test ${ARGS[*]}"
         npx playwright test "${ARGS[@]}"
 
-    - uses: actions/upload-artifact@v5
+    - uses: actions/upload-artifact@v6
       if: ${{ !cancelled() }}
       with:
         name: playwright-report
         path: playwright-report/
+        if-no-files-found: ignore
         retention-days: 30
